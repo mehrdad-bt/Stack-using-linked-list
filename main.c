@@ -23,12 +23,16 @@ void peek();
 void save();
 void Start();
 void FreeMemory();
+void PrintAll();
+void Search(void);
 
-void (*op[4])(void) = 
+void (*op[6])(void) = 
 {
     push,
     pop,
     peek,
+    PrintAll,
+    Search,
     save
 };
 
@@ -44,10 +48,10 @@ int main(){
     int choice=0;
     Start();
     do{
-        printf("Enter an option:\n1=Push\n2=Pop\n3=Peek\n4=Save\n5=Exit\n");
+        printf("Enter an option:\n1=Push\n2=Pop\n3=Peek\n4=Print All\n5=Search\n6=Save\n7=Exit\n");
         scanf("%d", &choice);
         Menu(choice-1, op);
-    }while(choice != 5);
+    }while(choice != 7);
 
     FreeMemory();
 
@@ -170,4 +174,36 @@ void FreeMemory(){
     free(top);
     top = tmp;
     }
+}
+
+void PrintAll(){
+
+    Stack *tmp=top;
+
+    while(tmp != NULL)
+    {
+        printf("%d\n", tmp->data);
+        tmp = tmp->next;
+    }
+
+}
+
+void Search(){
+
+    Stack *tmp = top;
+    int data;
+    int pos = 1;
+    printf("Enter Data to Search:\n");
+    scanf("%d", &data);
+    
+    while(tmp != NULL)
+    {
+        if(tmp->data == data)
+        {
+            printf("Position of %d is :%d\n", data, pos);
+        }
+        tmp = tmp->next;
+        pos++;
+    }
+
 }
